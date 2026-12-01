@@ -4,6 +4,36 @@ All notable changes to `phil/follow-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-01
+
+### Changed
+
+- Requires `phil/notifications-bundle` 0.5, the minor version published on 2026-12-01, and no earlier one.
+- The development requirements accept `phil/privacy-bundle` 0.4, the minor version of its main branch and no earlier
+  one, so that the package installs on its own beside that bundle.
+- Requires Symfony 8.2.0 stable.
+- The schedule `phil_follow` is stateful by default: the bundle prepends `stateful: true` and
+  `process_only_last_missed_run: true` to `scheduler.schedules.phil_follow` of Symfony 8.2, so that a worker that
+  restarts resumes where the last one stopped, sends a missed run once, and runs under the lock `scheduler_phil_follow`
+  of `lock.factory` when that service exists. The application's own `scheduler.schedules.phil_follow` passes over these
+  options; the doc says how to share the pool and the lock between hosts.
+- Suggests `ext-intl`, with which the translator formats the ICU messages of the labels that follow a count.
+
+### Removed
+
+- `schedule.lock_factory` and `schedule.state_pool`, and the matching arguments of `FollowSchedule`:
+  `scheduler.schedules.phil_follow` sets the lock and the pool of the schedule. The development requirements drop
+  `symfony/lock` and `symfony/cache-contracts`.
+
+### Fixed
+
+- The labels that follow a count (`followers.title`, `follow.activity.body`, `follow.activity_quiet.body`) are ICU
+  messages of the catalogues `phil_follow+intl-icu` and `phil_notifications+intl-icu`, given `{count}`: a count of 0 no
+  longer makes the translator throw an `InvalidArgumentException`, which answered 500, and French puts 0 and a fraction
+  in the singular, as its plural rules ask. A number is printed in the format of the locale (`1,000,000`, `1 000 000`).
+  An application that overrides one of these keys moves it to its own `+intl-icu` catalogue of the same domain, in ICU
+  MessageFormat.
+
 ## 0.1.0-alpha - 2026-11-24
 
 ### Added

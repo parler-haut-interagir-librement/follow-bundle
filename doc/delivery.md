@@ -79,15 +79,16 @@ schedule of its own for it.
 | `data` | `event`, the kind of event, and `activity`, its identifier |
 | `dedupeKey` | `follow:<activity>` |
 
-The translations of the bundle's types receive `%subject%`, `%actor%`, `%count%`, `%event%` and `%activity%`.
+The translations of the bundle's types receive `%subject%`, `%actor%`, `%count%`, `%event%` and `%activity%`. The
+bodies, which follow the count, are in the catalogue `phil_notifications+intl-icu`, in ICU MessageFormat, where the same
+values are named `{subject}`, `{actor}`, `{count}`, `{event}` and `{activity}`.
 
 ## The purge
 
 `PurgeFollowRecords`, which the schedule `phil_follow` dispatches every day at `schedule.at`, deletes a thousand rows at a
 time, a hundred times at most a run: the activities older than `retention.activity_days`, the claims of their deliveries,
-and the marks of notifications older than `email.resend_after`. With a lock factory, the schedule runs on one worker
-however many consume it; with a cache pool, it keeps its last run, so that a worker that restarts neither repeats nor
-skips it.
+and the marks of notifications older than `email.resend_after`. The schedule is stateful and, with a lock factory, runs
+on one worker however many consume it ([The state of the schedule](installation.md#the-state-of-the-schedule)).
 
 ## Workers
 
