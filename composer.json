@@ -23,7 +23,7 @@
     "require": {
         "php": ">=8.5",
         "doctrine/dbal": "^4.5",
-        "phil/notifications-bundle": "^0.5@dev",
+        "phil/notifications-bundle": "^0.5.2@dev",
         "psr/clock": "^1.0",
         "symfony/config": "^8.2",
         "symfony/dependency-injection": "^8.2",
@@ -38,7 +38,7 @@
         "ext-intl": "*",
         "doctrine/doctrine-bundle": "^3.3",
         "doctrine/orm": "^3.7",
-        "phil/privacy-bundle": "^0.4@dev",
+        "phil/privacy-bundle": "^0.5@dev",
         "phpunit/phpunit": "^13.4",
         "psr/event-dispatcher": "^1.0",
         "psr/log": "^3.0",
