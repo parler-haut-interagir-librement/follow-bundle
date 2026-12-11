@@ -6,6 +6,19 @@ All notable changes to `phil/follow-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.3-alpha - 2026-12-11
+
+### Fixed
+
+- When the call on every channel failed, the members of the page held to the centre kept their claims without getting
+  the notification, and a retry of the message left them out: every claim not yet sent is now given back, whichever
+  call or read fails.
+
+### Changed
+
+- Requires `phil/notifications-bundle` 0.6.0-alpha, released beside this version; earlier versions are no longer
+  accepted.
+
 ## 0.2.2-alpha - 2026-12-08
 
 ### Security
