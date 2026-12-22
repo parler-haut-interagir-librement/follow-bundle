@@ -1,5 +1,7 @@
 # phil/follow-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/follow-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/follow-bundle)
+
 **Follow a content item, a thread, a listing or a member, at the level each member chooses, and hear of new activity
 through phil/notifications-bundle: requests for locked profiles, mutual relationships, followers hidden on request.**
 
@@ -81,7 +83,7 @@ phil_follow:
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2 or later, Doctrine DBAL 4.5 or later and phil/notifications-bundle 0.3 or later.
+PHP 8.5 or later, Symfony 8.2.2 or later, Doctrine DBAL 4.5 or later and phil/notifications-bundle 0.3 or later.
 
 ## Contributing
 

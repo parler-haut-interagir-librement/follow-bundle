@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=615a442e39bb14ddf37e8dcfe94acf2878117a5aad71b829e8aef262f1ad5bba -->
+<!-- phil-dev source-sha256=ea5e9a2a1816c45a32df4fb135e743f095e22d52a501ec73c4cd25a459939464 -->
 # phil/follow-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/follow-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/follow-bundle)
 
 **Suivez un contenu, un fil, une annonce ou un membre au niveau que chaque membre choisit, et apprenez les nouveautés par
 phil/notifications-bundle : demandes pour les profils verrouillés, relations mutuelles, abonnés cachés sur demande.**
@@ -84,7 +86,7 @@ phil_follow:
 
 ## Prérequis
 
-PHP 8.5 ou une version plus récente, Symfony 8.2 ou une version plus récente, Doctrine DBAL 4.5 ou une version plus
+PHP 8.5 ou une version plus récente, Symfony 8.2.2 ou une version plus récente, Doctrine DBAL 4.5 ou une version plus
 récente et phil/notifications-bundle 0.3 ou une version plus récente.
 
 ## Contribuer
