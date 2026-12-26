@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=042657b84545fd532d0d2d981b4cdbcfb36fa2507db59d1ebef409958271560b -->
+<!-- phil-dev source-sha256=ceb7ff2930f7e2106a08fdd6812dea68a3a17eaf717e0cbbbbb30ba6826c511d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,36 @@
 Tous les changements notables de `phil/follow-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Ajouté
+
+- `phil_follow.user_blocks` nomme le service de `phil/user-blocks` dont le bundle suit les mesures : un blocage refuse
+  les suivis et les relations mutuelles entre deux membres et met fin à ceux qu'ils avaient, et personne n'est notifié
+  de l'activité d'un membre qu'il bloque, ignore ou met en sourdine. Voir [Les
+  blocages](doc/fr/following.md#les-blocages).
+- `phil:follow:sever-blocked` met fin aux suivis, aux relations mutuelles et aux demandes entre des membres dont l'un
+  avait bloqué l'autre avant que `user_blocks` soit défini ; `--dry-run` les compte. Voir
+  [Les blocages](doc/fr/following.md#les-blocages).
+- Le port `MemberInteractions`, pour une application qui garde ses blocages ailleurs.
+
+### Modifié
+
+- Prend `phil/privacy-bundle` 0.6.4, son dernier correctif de sécurité, en développement, et refuse les versions
+  antérieures quand il est installé.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.4.
+
+### Corrigé
+
+- L'export des données d'un membre donne le niveau et les préférences par événement des demandes qu'il a envoyées et qui
+  attendent encore : seuls les suivis déjà acceptés les avaient.
+
+### Sécurité
+
+- Exige `phil/notifications-bundle` 0.8.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.2.5-alpha - 2026-12-22
 

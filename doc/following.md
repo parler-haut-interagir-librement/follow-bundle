@@ -118,6 +118,31 @@ An accepted relationship makes each member follow the other at the watching leve
 — an ignoring member stays so — or `mutual.follow_each_other` is false. Stopping to follow the other, or ignoring them,
 leaves the relationship as it is: only `end()` ends it.
 
+## Blocks
+
+With `user_blocks` naming the service of phil/user-blocks, a block between two members, whoever took it, refuses that
+one follow the other or ask them for a mutual relationship. The refusal is the `FollowRefused` of a subject one may not
+follow, so that nobody learns they are blocked. Ignoring the other stays possible.
+
+Taking a block ends what joined the two: their follows of each other, their mutual relationship, and the requests
+between them that still wait. Lifting it brings nothing back. The bundle hears of a block through the event
+`RestrictionAdded`, so `UserBlocks` needs the application's event dispatcher.
+
+The blocks taken before the option was set ended nothing. With `symfony/console`, a command ends once what they left:
+
+```bash
+php bin/console phil:follow:sever-blocked --dry-run   # counts, and removes nothing
+php bin/console phil:follow:sever-blocked
+```
+
+It goes through the follows from member to member, the mutual relationships and the requests that wait, a page at a time,
+and removes those between two members one of whom blocks the other now. The follows at the ignoring level stay. It prints
+how many it removed, never whose, and finds nothing the second time.
+
+An ignore or a mute refuses no follow. A member hears nothing of the activity whose actor they block, ignore or mute,
+nor that this member follows them, and an actor's activity reaches no one they block: see
+[Delivery](delivery.md#the-pages).
+
 ## Automatic follows
 
 With `auto_follow.created` or `auto_follow.replied`, the application calls `AutoFollow` where a member creates or
@@ -128,8 +153,8 @@ $autoFollow->created($author, new SubjectReference('thread', $thread->id));
 $autoFollow->replied($author, new SubjectReference('thread', $thread->id));
 ```
 
-The member then follows the subject at `auto_follow.level`, unless they chose a level already — ignoring included —,
-the subject has an approver, or they may not follow it.
+The member then follows the subject at `auto_follow.level`, unless they chose a level already — ignoring included —, the
+subject has an approver, or they may not follow it, a block between two members included.
 
 ## A followed member
 

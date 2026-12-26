@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=acef4471f5b7d66729c205207bd63ce6ebcd955a49247dc82183a41124f26579 -->
+<!-- phil-dev source-sha256=7316bc7a037a38e34b320b1e8c5f1f8084538b40ee4b747f74076aac19dcef0a -->
 # Référence
 
 Chaque type public du paquet, avec son rôle.
@@ -18,8 +18,9 @@ Chaque type public du paquet, avec son rôle.
 | `Application\FollowTypes` | Les clés des types de notification que le bundle envoie. |
 | `Application\SubjectChain` | Un sujet et ses parents, du plus proche au plus lointain, bornés. |
 | `Application\RecipientResolver` | Qui, dans une page de suivis, apprend une activité. |
-| `Application\NoParents`, `OpenFollowing`, `OpenAccess` | Les valeurs par défaut des ports. |
+| `Application\NoParents`, `OpenFollowing`, `OpenAccess`, `AllInteractions` | Les valeurs par défaut des ports. |
 | `Application\Contract\FollowAccess`, `FollowApproval`, `SubjectParents` | Les ports que l'application écrit. |
+| `Application\Contract\MemberInteractions` | Ce que les blocages, les mises en ignoré et les sourdines laissent passer entre deux membres. |
 | `Application\Message\FanOutActivity`, `PurgeFollowRecords` | Les messages. |
 | `Application\Handler\FanOutActivityHandler`, `PurgeFollowRecordsHandler` | Leurs handlers. |
 | `Application\Exception\FollowRefused`, `UnknownFollowRequest` | Un changement refusé ; une demande qui n'attend pas. |
@@ -33,5 +34,10 @@ Chaque type public du paquet, avec son rôle.
 | `Infrastructure\Doctrine\FollowTables`, `FollowSchemaListener` | Les tables, et leur place dans le schéma de l'ORM. |
 | `Infrastructure\Http\FollowController`, `FollowGuard` | Les formulaires, et leurs vérifications. |
 | `Infrastructure\Twig\FollowExtension` | Les fonctions Twig. |
+| `Infrastructure\UserBlocks\UserBlocksInteractions` | Les interactions au-dessus de phil/user-blocks. |
+| `Infrastructure\UserBlocks\SeverOnBlock` | Met fin aux suivis et à la relation de deux membres dès que l'un bloque l'autre. |
+| `Infrastructure\UserBlocks\SeverBlocked` | Met fin aux liens entre membres bloqués avant que le bundle suive les blocages ; les compte lors d'un essai à blanc. |
+| `Infrastructure\Console\SeverBlockedCommand` | `phil:follow:sever-blocked`, avec `--dry-run`. |
+| `Infrastructure\Doctrine\DbalMemberLinks` | Tous les suivis, relations et demandes entre deux membres, page par page. |
 | `Infrastructure\Privacy\FollowPrivacy` | L'export et l'effacement. |
 | `Infrastructure\Scheduler\FollowSchedule` | Le calendrier `phil_follow`. |

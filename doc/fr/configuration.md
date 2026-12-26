@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f4600f8455d597a818fb823a2d7e02b17b5d45af74b3d2bbefc40c5ca1ebab3e -->
+<!-- phil-dev source-sha256=c758d15bbece65c4dba2aa8186923e954d18ef7f8730cfc81eb191186f08ede1 -->
 # Configuration
 
 La configuration du bundle se trouve sous `phil_follow`. Chaque option a une valeur par défaut ; avec Symfony Security,
@@ -15,6 +15,7 @@ phil_follow:
     access: App\Follow\SubjectAccess  # a FollowAccess service; required with Symfony Security
     approval: App\Follow\LockedProfiles   # a FollowApproval service; every subject open when null
     parents: App\Follow\ForumParents  # a SubjectParents service; no parents when null
+    user_blocks: Phil\UserBlocks\UserBlocks  # the service whose blocks are followed; none when null
     inheritance:
         max_depth: 5                  # parents read, nearest first, 0 to 16
     events: [reply.created, poll.opened]  # the kinds of event offered at the custom level
@@ -55,6 +56,7 @@ phil_follow:
 | `access` | `null` | Le service `FollowAccess`. Obligatoire avec Symfony Security ; `Phil\FollowBundle\Application\OpenAccess` ouvre chaque sujet à chaque membre. |
 | `approval` | `null` | Le service `FollowApproval`, qui nomme l'approbateur d'un sujet verrouillé ; chaque sujet est ouvert quand la valeur est nulle. |
 | `parents` | `null` | Le service `SubjectParents` ; aucun sujet n'a de parents quand la valeur est nulle. |
+| `user_blocks` | `null` | Le service, un `Phil\UserBlocks\UserBlocks`, dont les suivis, les relations et les notifications suivent les [blocages](following.md#les-blocages), les mises en ignoré et les sourdines ; aucun quand la valeur est nulle. Il demande `phil/user-blocks`. Lancez `phil:follow:sever-blocked` une fois après l'avoir défini. |
 | `inheritance.max_depth` | `5` | Combien de parents d'un sujet sont lus, de 0 à 16. |
 | `events` | `[]` | Les sortes d'événement pour lesquelles les gabarits offrent un niveau au niveau personnalisé. |
 | `auto_follow.created`, `auto_follow.replied` | `false` | Si `AutoFollow` suit ce qu'un membre crée, ou ce à quoi il répond. |
